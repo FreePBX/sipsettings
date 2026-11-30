@@ -53,10 +53,10 @@ $(document).ready(function() {
 				idxp = idx - 1;
 
 		$("#ice-host-candidates-buttons").before('\
-			<div class="form-group form-inline">\
+			<div class="d-flex align-items-center">\
 				<input type="hidden" id="ice_host_candidates_count" name="ice_host_candidates_count[]" value="'+idx+'"> \
-				<input type="text" id="ice_host_candidates_local_'+idx+'" name="ice_host_candidates_local_'+idx+'" class="form-control ice-host-candidate" value=""> =>\
-				<input type="text" id="ice_host_candidates_advertised_'+idx+'" name="ice_host_candidates_advertised_'+idx+'" class="form-control" value="">\
+				<input type="text" id="ice_host_candidates_local_'+idx+'" name="ice_host_candidates_local_'+idx+'" class="form-control ice-host-candidate w-auto" value=""> =>\
+				<input type="text" id="ice_host_candidates_advertised_'+idx+'" name="ice_host_candidates_advertised_'+idx+'" class="form-control w-auto" value="">\
 			</div>\
 		');
 	});
@@ -67,10 +67,10 @@ $(document).ready(function() {
 				idxp = idx - 1;
 
 		$("#ice-blacklist-buttons").before('\
-			<div class="form-group form-inline">\
+			<div class="d-flex align-items-center">\
 				<input type="hidden" id="ice_blacklist_count" name="ice_blacklist_count[]" value="'+idx+'"> \
-				<input type="text" id="ice_blacklist_ip_'+idx+'" name="ice_blacklist_ip_'+idx+'" class="form-control ice-blacklist" value=""> /\
-				<input type="text" id="ice_blacklist_subnet_'+idx+'" name="ice_blacklist_subnet_'+idx+'" class="form-control ice-blacklist" value=""> \
+				<input type="text" id="ice_blacklist_ip_'+idx+'" name="ice_blacklist_ip_'+idx+'" class="form-control ice-blacklist w-auto" value=""> /\
+				<input type="text" id="ice_blacklist_subnet_'+idx+'" name="ice_blacklist_subnet_'+idx+'" class="form-control ice-blacklist w-auto" value=""> \
 			</div>\
 		');
 	});
@@ -270,9 +270,9 @@ function addLocalnet(net, cidr) {
 			ourid = last.data('nextid'),
 			nextid = ourid + 1;
 
-	var html = "<div class = 'lnet form-group form-inline' data-nextid="+nextid+">";
-	html += "<input type='text' name='localnets["+ourid+"][net]' class='form-control localnet network validate-ip' value='"+net+"'> / ";
-	html += "<input type='text' name='localnets["+ourid+"][mask]' class='form-control localnet cidr validate-netmask' value='"+cidr+"'>";
+	var html = "<div class = 'lnet d-flex align-items-center' data-nextid="+nextid+">";
+	html += "<input type='text' name='localnets["+ourid+"][net]' class='form-control localnet network validate-ip w-auto' value='"+net+"'> / ";
+	html += "<input type='text' name='localnets["+ourid+"][mask]' class='form-control localnet cidr validate-netmask w-auto' value='"+cidr+"'>";
 	html += "</div>\n";
 
 	last.after(html);
