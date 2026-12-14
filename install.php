@@ -198,8 +198,9 @@ sql("DELETE FROM admin WHERE variable = 'ALLOW_SIP_ANON'");
 /* Convert language to custom field */
 $sql = "SELECT MAX(seq) FROM sipsettings WHERE type = 9";
 $seq = sql($sql,'getOne');
-$sql = "UPDATE sipsettings SET keyword = 'language', type = 9, seq = " . ($seq !== NULL ? $seq + 1 : 0) . " WHERE keyword = 'sip_language'";
-sql($sql);
+$sql = "UPDATE sipsettings SET keyword = 'language', type = 9, seq =? WHERE keyword = 'sip_language'";
+$sth = $db->prepare($sql);
+$sth->execute([$seq !== NULL ? $seq + 1 : 0]);
 
 
 $sql = "UPDATE `sipsettings` SET `type` = 0 WHERE `keyword` = 'tcpenable'";

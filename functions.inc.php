@@ -367,12 +367,12 @@ function sipsettings_edit($sip_settings) {
 			case 'bindaddr':
 				$msg = _("Bind Address (bindaddr) must be an IP address.");
 				$ipv6_ok = version_compare($amp_conf['ASTVERSION'],'1.8','ge');
-				$save_settings[] = [$key, $db->escapeSimple($vd->is_ip($val,$key,$msg,$ipv6_ok)), '2', SIP_NORMAL];
+				$save_settings[] = [$key,$vd->is_ip($val,$key,$msg,$ipv6_ok),'2', SIP_NORMAL];
 			break;
 
 			case 'bindport':
 				$msg = _("Bind Port (bindport) must be between 1024 and 65535");
-				$save_settings[] = [$key, $db->escapeSimple($vd->is_ip_port($val, $key, $msg)), '1', SIP_NORMAL];
+				$save_settings[] = [$key,$vd->is_ip_port($val, $key, $msg),'1',SIP_NORMAL];
 			break;
 
 			case 'rtpholdtimeout':
@@ -383,7 +383,7 @@ function sipsettings_edit($sip_settings) {
 					$vd->log_error($val, $key, $msg);
 				}
 				$msg = sprintf($integer_msg,$key);
-				$save_settings[] = [$key, $db->escapeSimple($vd->is_int($val, $key, $msg)), '10', SIP_NORMAL];
+				$save_settings[] = [$key,$vd->is_int($val, $key, $msg),'10',SIP_NORMAL];
 			break;
 
 			case 'rtptimeout':
@@ -394,24 +394,24 @@ function sipsettings_edit($sip_settings) {
 			case 'maxexpiry':
 			case 'defaultexpiry':
 				$msg = sprintf($integer_msg,$key);
-				$save_settings[] = [$key, $db->escapeSimple($vd->is_int($val,$key,$msg)), '10', SIP_NORMAL];
+				$save_settings[] = [$key,$vd->is_int($val,$key,$msg),'10',SIP_NORMAL];
 			break;
 
 			case 'maxcallbitrate':
 			case 'registerattempts':
 				$msg = sprintf($integer_msg,$key);
-				$save_settings[] = [$key, $db->escapeSimple($vd->is_int($val,$key,$msg)), '10', SIP_NORMAL];
+				$save_settings[] = [$key,$vd->is_int($val,$key,$msg),'10',SIP_NORMAL];
 			break;
 
 
 			case 'context':
 				$msg = sprintf(_("%s must be alphanumeric"),$key);
-				$save_settings[] = [$key, $db->escapeSimple($vd->is_alphanumeric($val,$key,$msg)), '0', SIP_NORMAL];
+				$save_settings[] = [$key,$vd->is_alphanumeric($val,$key,$msg),'0',SIP_NORMAL];
 			break;
 
 			case 'externrefresh':
 				$msg = sprintf($integer_msg,$key);
-				$save_settings[] = [$key, $db->escapeSimple($vd->is_int($val,$key,$msg)), '41', SIP_NORMAL];
+				$save_settings[] = [$key,$vd->is_int($val,$key,$msg),'41',SIP_NORMAL];
 			break;
 
 			case 'nat':
@@ -450,7 +450,7 @@ function sipsettings_edit($sip_settings) {
 			case 'jbmaxsize':
 			case 'jbresyncthreshold':
 				$msg = sprintf($integer_msg,$key);
-				$save_settings[] = [$key, $db->escapeSimple($vd->is_int($val,$key,$msg)), '5', SIP_NORMAL];
+				$save_settings[] = [$key,$vd->is_int($val,$key,$msg),'5',SIP_NORMAL];
 			break;
 
 			case 'nat_mode':
@@ -478,15 +478,15 @@ function sipsettings_edit($sip_settings) {
 				// ip validate this and store
 				$seq = substr((string) $key,9);
 				$msg = _("Localnet setting must be an IP address");
-				$save_settings[] = [$key, $db->escapeSimple($vd->is_ip($val,$key,$msg)), (42+$seq), SIP_NORMAL];
+				$save_settings[] = [$key,$vd->is_ip($val,$key,$msg),(42+$seq),SIP_NORMAL];
 			} else if (str_starts_with((string) $key, "netmask_")) {
 				// ip validate this and store
 				$seq = substr((string) $key,8);
 				$msg = _("Localnet netmask must be formatted properly (e.g. 255.255.255.0 or 24)");
-				$save_settings[] = [$key, $db->escapeSimple($vd->is_netmask($val,$key,$msg)), $seq, SIP_NORMAL];
+				$save_settings[] = [$key,$vd->is_netmask($val,$key,$msg),$seq,SIP_NORMAL];
 			} else if (str_starts_with((string) $key, "sip_custom_key_")) {
 				$seq = substr((string) $key,15);
-				$save_settings[] = [$db->escapeSimple($val), $db->escapeSimple($sip_settings["sip_custom_val_$seq"]), ($seq), SIP_CUSTOM];
+				$save_settings[] = [$val,$sip_settings["sip_custom_val_$seq"], ($seq), SIP_CUSTOM];
 			} else if (str_starts_with((string) $key, "sip_custom_val_")) {
 				// skip it, we will seek it out when we see the sip_custom_key
 			} else {
